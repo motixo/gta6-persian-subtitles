@@ -19,7 +19,7 @@ A standalone **Persian subtitles** plugin for **Grand Theft Auto VI** (VODKA nat
 
 ### Installation
 
-1. Download **`gta6-persian-subtitles-v1.0.0.zip`** from [Releases](https://github.com/motixo/gta6-persian-subtitles/releases/latest).
+1. Download **`gta6-persian-subtitles-v1.1.0.zip`** from [Releases](https://github.com/motixo/gta6-persian-subtitles/releases/latest).
 2. Extract all 3 files into the **`mods`** folder next to `vodka.exe` (or your `LARP_MODS_DIR`):
    ```text
    mods/
@@ -105,7 +105,7 @@ Set `debug_log = 1` in `persian_subtitles.ini`, launch the game once, and check 
 
 ### آموزش نصب
 
-1. فایل **`gta6-persian-subtitles-v1.0.0.zip`** را از بخش [Releases](https://github.com/motixo/gta6-persian-subtitles/releases/latest) دانلود کنید.
+1. فایل **`gta6-persian-subtitles-v1.1.0.zip`** را از بخش [Releases](https://github.com/motixo/gta6-persian-subtitles/releases/latest) دانلود کنید.
 2. فایل‌های داخلش را در پوشه **`mods`** کنار `vodka.exe` (یا مسیری که در `LARP_MODS_DIR` تنظیم کرده‌اید) کپی کنید:
    ```text
    mods/
