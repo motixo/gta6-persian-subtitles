@@ -46,6 +46,13 @@ A standalone **Persian subtitles** plugin for **Grand Theft Auto VI** (VODKA nat
 2. Edit `subtitles.tsv` in any UTF-8 editor (keep the `XXXXXXXX<TAB>text` format with no line breaks inside entries).
 3. Re-zip `subtitles.tsv` and `persian_font.gfx` as `persian_subtitles.zip` beside the DLL.
 
+Since `subtitles.tsv` uses Scaleform visual-LTR presentation forms, you can use `tools/motixo_codec.py` (Python 3 stdlib, no dependencies) to decode into logical UTF-8, edit, and repack:
+
+```bash
+python tools/motixo_codec.py decode --in persian_subtitles.zip --out subtitles-editable.tsv
+python tools/motixo_codec.py encode --in subtitles-editable.tsv --base-zip persian_subtitles.zip --out subtitles.tsv --out-zip persian_subtitles_new.zip
+```
+
 #### Extra INI Filters
 - `allow_caller` — `both` (default), `gettext`, or `textobj` (fallback heuristic mode).
 - `allow_banks` / `deny_banks` — comma-separated bank IDs (decimal or `0x` hex).
@@ -62,6 +69,9 @@ bash build.sh
 clang -O2 -Wall -Wextra -Werror -std=c11 \
   mem.c pack.c gfx_merge.c zip_pack.c filter.c tests/test_host.c -o /tmp/test_host
 /tmp/test_host
+
+# Run Python codec tests
+python3 -m unittest discover -s tests -p "test_*.py" -v
 ```
 
 #### Troubleshooting
@@ -122,6 +132,13 @@ Set `debug_log = 1` in `persian_subtitles.ini`, launch the game once, and check 
 2. فایل `subtitles.tsv` را با هر ادیتوری که از UTF-8 پشتیبانی می‌کند باز و ویرایش کنید (قالب `XXXXXXXX<TAB>متن` را حفظ کنید و وسط یک خط Enter نزنید).
 3. دو فایل `subtitles.tsv` و `persian_font.gfx` را دوباره با نام `persian_subtitles.zip` زیپ کنید و کنار DLL بگذارید.
 
+چون `subtitles.tsv` با حروف چپ‌به‌راستِ Scaleform ذخیره شده، می‌توانید برای تبدیل به فارسی عادی، ویرایش و بسته‌بندی مجدد از `tools/motixo_codec.py` (فقط پایتون ۳، بدون نیاز به کتابخانهٔ خارجی) استفاده کنید:
+
+```bash
+python tools/motixo_codec.py decode --in persian_subtitles.zip --out subtitles-editable.tsv
+python tools/motixo_codec.py encode --in subtitles-editable.tsv --base-zip persian_subtitles.zip --out subtitles.tsv --out-zip persian_subtitles_new.zip
+```
+
 #### فیلترهای اضافه در INI
 - `allow_caller` — یکی از مقادیر `both` (پیش‌فرض)، `gettext` یا `textobj`.
 - `allow_banks` / `deny_banks` — شماره بانک‌ها جداشده با کاما (دهدهی یا هگز با `0x`).
@@ -138,6 +155,9 @@ bash build.sh
 clang -O2 -Wall -Wextra -Werror -std=c11 \
   mem.c pack.c gfx_merge.c zip_pack.c filter.c tests/test_host.c -o /tmp/test_host
 /tmp/test_host
+
+# اجرای تست‌های کدک پایتون
+python3 -m unittest discover -s tests -p "test_*.py" -v
 ```
 
 #### عیب‌یابی
